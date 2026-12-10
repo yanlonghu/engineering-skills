@@ -1,6 +1,6 @@
 # 工程开发 Skills
 
-这组 skill 来自 TokenSpeed、Ascend Memory Saver 和推理服务的开发记录。按要解决的问题分成通用工程方法和特定应用场景。九个原始候选整理为八个可单独使用的 skill，其中**显存释放与原图恢复**、**多 rank 控制协议回归**共同归在 **TokenSpeed Memory Saver 开发**之下。
+这组 skill 来自 TokenSpeed、Ascend Memory Saver、昇腾推理算子和推理服务的开发记录。按要解决的问题分成通用工程方法和特定应用场景。**显存释放与原图恢复**、**多 rank 控制协议回归**共同归在 **TokenSpeed Memory Saver 开发**之下。
 
 ## 通用工程方法
 
@@ -12,12 +12,13 @@
 
 ## 特定应用场景
 
-前三项可跨引擎复用，分别依赖推理指标、加速器运行栈或原生包交付。后两项依赖 TokenSpeed 的组件与业务语义。
+按当前改动选择专项。昇腾算子与通信调优依赖设备上的实际执行路径，TokenSpeed 专项还依赖相应的组件与业务语义。
 
 | 场景 | Skill | 最重要的判断 |
 |---|---|---|
 | 推理性能 | [推理服务性能 A/B](scenarios/inference/benchmark-inference-ab/SKILL.md) | 开关是否生效，在相同负载下正确性、TTFT、TPOT 和吞吐如何变化？ |
 | 异构计算 | [移植加速器功能](scenarios/accelerators/port-accelerator-feature/SKILL.md) | 目标平台是否兑现原功能的资源所有权、生命周期和完成条件？ |
+| 昇腾算子开发 | [推理算子与跨卡通信优化](scenarios/accelerators/ascend-npu-operator-optimization/SKILL.md) | 哪段算子或通信推迟了下一步？改动能否保持状态正确，并降低真实请求的时延？ |
 | 原生包交付 | [抽取独立原生库](scenarios/native-packaging/extract-native-backend/SKILL.md) | 从实际分发包安装后，独立调用、框架集成和错误传播是否成立？ |
 | TokenSpeed Memory Saver 开发 | [显存与多 rank 迁移](scenarios/tokenspeed/tokenspeed-memory-saver/SKILL.md) | 每类显存如何恢复，哪些参与者完成后才能对外回执？ |
 | TokenSpeed PD 与 RL | [端到端 rollout 验收](scenarios/tokenspeed/tokenspeed-pd-rollout/SKILL.md) | 同一请求从 Prefill、KV 传输到 Decode、产物和评分走到了哪一层？ |

@@ -1,0 +1,4 @@
+interface:
+  display_name: "昇腾算子性能优化"
+  short_description: "定位昇腾推理算子及通信瓶颈，验证逐位对齐与端到端性能"
+  default_prompt: "使用 $ascend-npu-operator-optimization 分析昇腾推理算子，做同卡性能与 bit 对齐验证。"
