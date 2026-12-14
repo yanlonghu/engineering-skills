@@ -1,0 +1,45 @@
+# 按任务填写。空值表示尚未指定。已具备两侧导出时可跳过工程执行。
+training:
+  repo_url: null
+  ref: null
+  checkout_dir: null
+  entrypoint: null
+  dump_dir: null
+inference:
+  repo_url: null
+  ref: null
+  checkout_dir: null
+  entrypoint: null
+  dump_dir: null
+
+# 仅需重新构建或安装原生依赖时填写。
+operator_build:
+  repo_url: null
+  ref: null
+  checkout_dir: null
+  build_entrypoint: null
+  test_entrypoint: null
+  install_dir: null
+
+inputs:
+  checkpoint: null
+  samples: null
+paths:
+  work_dir: null
+  logs_dir: null
+  reports_dir: null
+  artifacts_dir: null
+
+comparison:
+  scope: null          # 算子输出、可见状态、全词表 logits 或目标 token logprob
+  reference_side: training
+  criterion: null      # bitwise 或 tolerance
+  atol: null
+  rtol: null
+  nonfinite_policy: null
+
+# 仅在本次任务要求发布时使用。
+delivery:
+  upload_url: null
+  download_root: null
+  destination_dir: null
