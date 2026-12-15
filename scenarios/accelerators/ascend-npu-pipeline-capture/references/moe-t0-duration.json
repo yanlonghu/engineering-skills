@@ -1,0 +1,339 @@
+{
+  "title": "MoE Rank 0 Block 1 fenced duration review",
+  "origin": 0,
+  "events": [
+    {
+      "lane": "AIC 1 / MTE2",
+      "row": 49,
+      "name": "读激活与 W2 N0",
+      "kind": "read",
+      "start": 128,
+      "end": 129,
+      "required": true
+    },
+    {
+      "lane": "本卡 GM",
+      "row": 49,
+      "name": "GM 读：激活与 W2 N0",
+      "kind": "read",
+      "start": 128,
+      "end": 129,
+      "required": true
+    },
+    {
+      "lane": "AIC 1 / MTE2",
+      "row": 49,
+      "name": "预取 W2 N1",
+      "kind": "read",
+      "start": 130,
+      "end": 131,
+      "required": true
+    },
+    {
+      "lane": "本卡 GM",
+      "row": 49,
+      "name": "GM 读：W2 N1",
+      "kind": "read",
+      "start": 130,
+      "end": 131,
+      "required": true
+    },
+    {
+      "lane": "AIC 1 / MTE1",
+      "row": 49,
+      "name": "N0 K0 供数",
+      "kind": "read",
+      "start": 132,
+      "end": 133,
+      "required": true
+    },
+    {
+      "lane": "AIC 1 / Cube · MMAD",
+      "row": 49,
+      "name": "N0 K0 MMAD",
+      "kind": "mmad",
+      "start": 134,
+      "end": 135,
+      "required": true
+    },
+    {
+      "lane": "AIC 1 / MTE1",
+      "row": 49,
+      "name": "N0 K1 供数",
+      "kind": "read",
+      "start": 136,
+      "end": 137,
+      "required": true
+    },
+    {
+      "lane": "AIC 1 / Cube · MMAD",
+      "row": 49,
+      "name": "N0 K1 MMAD",
+      "kind": "mmad",
+      "start": 138,
+      "end": 139,
+      "required": true
+    },
+    {
+      "lane": "AIC 1 / Fixpipe",
+      "row": 49,
+      "name": "N0 写 FC2 scratch",
+      "kind": "write",
+      "start": 140,
+      "end": 141,
+      "required": true
+    },
+    {
+      "lane": "本卡 GM",
+      "row": 49,
+      "name": "GM 写：FC2 N0",
+      "kind": "write",
+      "start": 140,
+      "end": 141,
+      "required": true
+    },
+    {
+      "lane": "AIC 1 / MTE2",
+      "row": 49,
+      "name": "预取 W2 N2",
+      "kind": "read",
+      "start": 142,
+      "end": 143,
+      "required": true
+    },
+    {
+      "lane": "本卡 GM",
+      "row": 49,
+      "name": "GM 读：W2 N2",
+      "kind": "read",
+      "start": 142,
+      "end": 143,
+      "required": true
+    },
+    {
+      "lane": "AIC 1 / MTE1",
+      "row": 49,
+      "name": "N1 K0 供数",
+      "kind": "read",
+      "start": 144,
+      "end": 145,
+      "required": true
+    },
+    {
+      "lane": "AIC 1 / Cube · MMAD",
+      "row": 49,
+      "name": "N1 K0 MMAD",
+      "kind": "mmad",
+      "start": 146,
+      "end": 147,
+      "required": true
+    },
+    {
+      "lane": "AIC 1 / MTE1",
+      "row": 49,
+      "name": "N1 K1 供数",
+      "kind": "read",
+      "start": 148,
+      "end": 149,
+      "required": true
+    },
+    {
+      "lane": "AIC 1 / Cube · MMAD",
+      "row": 49,
+      "name": "N1 K1 MMAD",
+      "kind": "mmad",
+      "start": 150,
+      "end": 151,
+      "required": true
+    },
+    {
+      "lane": "AIC 1 / Fixpipe",
+      "row": 49,
+      "name": "N1 写 FC2 scratch",
+      "kind": "write",
+      "start": 152,
+      "end": 153,
+      "required": true
+    },
+    {
+      "lane": "本卡 GM",
+      "row": 49,
+      "name": "GM 写：FC2 N1",
+      "kind": "write",
+      "start": 152,
+      "end": 153,
+      "required": true
+    },
+    {
+      "lane": "AIV 2 / Vector",
+      "row": 2,
+      "name": "SwiGLU",
+      "kind": "vector",
+      "start": 130,
+      "end": 131,
+      "required": false
+    },
+    {
+      "lane": "AIV 2 / Vector",
+      "row": 2,
+      "name": "等 Cube 1 的 T0 FC2",
+      "kind": "wait",
+      "start": 66,
+      "end": 67,
+      "required": true
+    },
+    {
+      "lane": "AIV 2 / MTE2",
+      "row": 2,
+      "name": "读 FC1 与路由权重",
+      "kind": "read",
+      "start": 128,
+      "end": 129,
+      "required": false
+    },
+    {
+      "lane": "AIV 2 / MTE3",
+      "row": 2,
+      "name": "写 SwiGLU 到本卡",
+      "kind": "write",
+      "start": 132,
+      "end": 133,
+      "required": false
+    },
+    {
+      "lane": "本卡 GM",
+      "row": 2,
+      "name": "GM 读：FC1 与路由权重",
+      "kind": "read",
+      "start": 128,
+      "end": 129,
+      "required": false
+    },
+    {
+      "lane": "本卡 GM",
+      "row": 2,
+      "name": "GM 写：SwiGLU",
+      "kind": "write",
+      "start": 132,
+      "end": 133,
+      "required": false
+    },
+    {
+      "lane": "AIV 2 / MTE2",
+      "row": 2,
+      "name": "读 FC2/route 到 UB",
+      "kind": "read",
+      "start": 112,
+      "end": 68,
+      "required": true
+    },
+    {
+      "lane": "本卡 GM",
+      "row": 2,
+      "name": "GM 读：FC2 与 route",
+      "kind": "read",
+      "start": 112,
+      "end": 68,
+      "required": true
+    },
+    {
+      "lane": "AIV 2 / MTE3",
+      "row": 2,
+      "name": "写本卡 slot",
+      "kind": "write",
+      "start": 134,
+      "end": 135,
+      "required": false
+    },
+    {
+      "lane": "AIV 2 / MTE3",
+      "row": 2,
+      "name": "写 Rank 1 slot",
+      "kind": "comm",
+      "start": 136,
+      "end": 137,
+      "required": false
+    },
+    {
+      "lane": "本卡 GM",
+      "row": 2,
+      "name": "本卡 slot",
+      "kind": "write",
+      "start": 134,
+      "end": 135,
+      "required": false
+    },
+    {
+      "lane": "SHMEM · Rank 1",
+      "row": 2,
+      "name": "AIV 2 写 Rank 1 slot",
+      "kind": "comm",
+      "start": 136,
+      "end": 137,
+      "required": false
+    },
+    {
+      "lane": "AIV 3 / Vector",
+      "row": 3,
+      "name": "等 Cube 1 的 T0 FC2",
+      "kind": "wait",
+      "start": 66,
+      "end": 67,
+      "required": true
+    },
+    {
+      "lane": "AIV 3 / MTE2",
+      "row": 3,
+      "name": "读 FC2/route 到 UB",
+      "kind": "read",
+      "start": 112,
+      "end": 68,
+      "required": true
+    },
+    {
+      "lane": "本卡 GM",
+      "row": 3,
+      "name": "GM 读：FC2 与 route",
+      "kind": "read",
+      "start": 112,
+      "end": 68,
+      "required": true
+    },
+    {
+      "lane": "AIV 3 / MTE3",
+      "row": 3,
+      "name": "写本卡 slot",
+      "kind": "write",
+      "start": 134,
+      "end": 135,
+      "required": false
+    },
+    {
+      "lane": "AIV 3 / MTE3",
+      "row": 3,
+      "name": "写 Rank 1 slot",
+      "kind": "comm",
+      "start": 136,
+      "end": 137,
+      "required": false
+    },
+    {
+      "lane": "本卡 GM",
+      "row": 3,
+      "name": "本卡 slot",
+      "kind": "write",
+      "start": 134,
+      "end": 135,
+      "required": false
+    },
+    {
+      "lane": "SHMEM · Rank 1",
+      "row": 3,
+      "name": "AIV 3 写 Rank 1 slot",
+      "kind": "comm",
+      "start": 136,
+      "end": 137,
+      "required": false
+    }
+  ]
+}
