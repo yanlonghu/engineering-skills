@@ -1,0 +1,4 @@
+interface:
+  display_name: "昇腾 NPU 流水采集"
+  short_description: "采集昇腾 NPU 仿真与真机流水，复核 Cube、AIV 的计算、搬运与等待"
+  default_prompt: "用 $ascend-npu-pipeline-capture 通过 CAModel 采集目标算子的指令流水，画出同一 Block 的 Cube、两路 AIV 和等待区间，核对采集是否完整。"

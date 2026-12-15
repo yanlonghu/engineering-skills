@@ -1,0 +1,306 @@
+{
+  "title": "MoE Rank 0 Block 1 expert tile T0",
+  "origin": 0,
+  "events": [
+    {
+      "lane": "Cube 1 / MTE2",
+      "row": 49,
+      "name": "Load activation GM→L1",
+      "kind": "issue",
+      "at": 112,
+      "required": true
+    },
+    {
+      "lane": "Cube 1 / MTE2",
+      "row": 49,
+      "name": "Load W2 N0",
+      "kind": "issue",
+      "at": 113,
+      "required": true
+    },
+    {
+      "lane": "Cube 1 / MTE2",
+      "row": 49,
+      "name": "Prefetch W2 N1",
+      "kind": "issue",
+      "at": 114,
+      "required": true
+    },
+    {
+      "lane": "Cube 1 / MTE2",
+      "row": 49,
+      "name": "Prefetch W2 N2",
+      "kind": "issue",
+      "at": 121,
+      "required": true
+    },
+    {
+      "lane": "Cube 1 / MTE1",
+      "row": 49,
+      "name": "N0 K0",
+      "kind": "issue",
+      "at": 115,
+      "required": true
+    },
+    {
+      "lane": "Cube 1 / MTE1",
+      "row": 49,
+      "name": "N0 K1",
+      "kind": "issue",
+      "at": 117,
+      "required": true
+    },
+    {
+      "lane": "Cube 1 / MTE1",
+      "row": 49,
+      "name": "N1 K0",
+      "kind": "issue",
+      "at": 122,
+      "required": true
+    },
+    {
+      "lane": "Cube 1 / MTE1",
+      "row": 49,
+      "name": "N1 K1",
+      "kind": "issue",
+      "at": 124,
+      "required": true
+    },
+    {
+      "lane": "Cube 1 / MMAD",
+      "row": 49,
+      "name": "N0 K0",
+      "kind": "issue",
+      "at": 116,
+      "required": true
+    },
+    {
+      "lane": "Cube 1 / MMAD",
+      "row": 49,
+      "name": "N0 K1",
+      "kind": "issue",
+      "at": 118,
+      "required": true
+    },
+    {
+      "lane": "Cube 1 / MMAD",
+      "row": 49,
+      "name": "N1 K0",
+      "kind": "issue",
+      "at": 123,
+      "required": true
+    },
+    {
+      "lane": "Cube 1 / MMAD",
+      "row": 49,
+      "name": "N1 K1",
+      "kind": "issue",
+      "at": 125,
+      "required": true
+    },
+    {
+      "lane": "Cube 1 / Fixpipe",
+      "row": 49,
+      "name": "N0 BF16 → scratch GM",
+      "kind": "issue",
+      "at": 119,
+      "required": true
+    },
+    {
+      "lane": "Cube 1 / Fixpipe",
+      "row": 49,
+      "name": "N1 BF16 → scratch GM",
+      "kind": "issue",
+      "at": 126,
+      "required": true
+    },
+    {
+      "lane": "AIV 2 / Vector",
+      "row": 2,
+      "name": "SwiGLU stage",
+      "kind": "stage",
+      "start": 65,
+      "end": 66,
+      "required": true
+    },
+    {
+      "lane": "AIV 2 / Wait",
+      "row": 2,
+      "name": "FC2-ready handoff",
+      "kind": "wait_stage",
+      "start": 66,
+      "end": 67,
+      "required": true
+    },
+    {
+      "lane": "AIV 2 / MTE2",
+      "row": 2,
+      "name": "Load FC2 scratch and route into UB",
+      "kind": "issue",
+      "at": 112,
+      "required": true
+    },
+    {
+      "lane": "AIV 2 / MTE2",
+      "row": 2,
+      "name": "MTE2_S returned",
+      "kind": "completion_observed",
+      "at": 68,
+      "required": true
+    },
+    {
+      "lane": "AIV 2 / MTE3",
+      "row": 2,
+      "name": "First local slot store",
+      "kind": "issue",
+      "at": 114
+    },
+    {
+      "lane": "AIV 2 / MTE3",
+      "row": 2,
+      "name": "First peer slot store",
+      "kind": "issue",
+      "at": 115
+    },
+    {
+      "lane": "AIV 3 / Vector",
+      "row": 3,
+      "name": "SwiGLU stage",
+      "kind": "stage",
+      "start": 65,
+      "end": 66,
+      "required": true
+    },
+    {
+      "lane": "AIV 3 / Wait",
+      "row": 3,
+      "name": "FC2-ready handoff",
+      "kind": "wait_stage",
+      "start": 66,
+      "end": 67,
+      "required": true
+    },
+    {
+      "lane": "AIV 3 / MTE2",
+      "row": 3,
+      "name": "Load FC2 scratch and route into UB",
+      "kind": "issue",
+      "at": 112,
+      "required": true
+    },
+    {
+      "lane": "AIV 3 / MTE2",
+      "row": 3,
+      "name": "MTE2_S returned",
+      "kind": "completion_observed",
+      "at": 68,
+      "required": true
+    },
+    {
+      "lane": "AIV 3 / MTE3",
+      "row": 3,
+      "name": "First local slot store",
+      "kind": "issue",
+      "at": 114
+    },
+    {
+      "lane": "AIV 3 / MTE3",
+      "row": 3,
+      "name": "First peer slot store",
+      "kind": "issue",
+      "at": 115
+    },
+    {
+      "lane": "Local GM",
+      "row": 49,
+      "name": "Read activation",
+      "kind": "address_scope",
+      "at": 112,
+      "required": true
+    },
+    {
+      "lane": "Local GM",
+      "row": 49,
+      "name": "Read W2 N0",
+      "kind": "address_scope",
+      "at": 113,
+      "required": true
+    },
+    {
+      "lane": "Local GM",
+      "row": 49,
+      "name": "Read W2 N1",
+      "kind": "address_scope",
+      "at": 114,
+      "required": true
+    },
+    {
+      "lane": "Local GM",
+      "row": 49,
+      "name": "Read W2 N2",
+      "kind": "address_scope",
+      "at": 121,
+      "required": true
+    },
+    {
+      "lane": "Local GM",
+      "row": 49,
+      "name": "Write FC2 scratch N0",
+      "kind": "address_scope",
+      "at": 119,
+      "required": true
+    },
+    {
+      "lane": "Local GM",
+      "row": 49,
+      "name": "Write FC2 scratch N1",
+      "kind": "address_scope",
+      "at": 126,
+      "required": true
+    },
+    {
+      "lane": "Local GM",
+      "row": 2,
+      "name": "AIV 2 reads FC2 scratch / route",
+      "kind": "address_scope",
+      "at": 112,
+      "required": true
+    },
+    {
+      "lane": "Local GM",
+      "row": 2,
+      "name": "AIV 2 writes local slot",
+      "kind": "address_scope",
+      "at": 114
+    },
+    {
+      "lane": "Rank 1 SHMEM GM",
+      "row": 2,
+      "name": "AIV 2 writes peer slot",
+      "kind": "address_scope",
+      "at": 115
+    },
+    {
+      "lane": "Local GM",
+      "row": 3,
+      "name": "AIV 3 reads FC2 scratch / route",
+      "kind": "address_scope",
+      "at": 112,
+      "required": true
+    },
+    {
+      "lane": "Local GM",
+      "row": 3,
+      "name": "AIV 3 writes local slot",
+      "kind": "address_scope",
+      "at": 114
+    },
+    {
+      "lane": "Rank 1 SHMEM GM",
+      "row": 3,
+      "name": "AIV 3 writes peer slot",
+      "kind": "address_scope",
+      "at": 115
+    }
+  ]
+}
