@@ -1,4 +1,4 @@
 interface:
   display_name: "多 Agent 精简协作"
-  short_description: "明确任务归属，精简跨窗口进度、阻塞、资源交接和验收消息"
-  default_prompt: "用 $agent-coordination 协调当前已授权的并行任务，只同步影响下一步的变化、证据和待决事项。"
+  short_description: "隔离子任务上下文，控制工具输出，精简跨窗口汇报和交接"
+  default_prompt: "用 $agent-coordination 协调已授权的并行任务，按需分发上下文，就地核验数据，只同步关键变化、反例和下一步。"
