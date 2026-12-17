@@ -1,6 +1,6 @@
 ---
 name: ts-plugin-npu-train-inference-parity
-description: 验证 TokenSpeed（TS）Plugin 昇腾 NPU 算子在训练前向和推理前向中的数值一致性。适用于 flash-npu-kernel 三包、插件实际加载与分派、训练端参考重放，以及 Prefill/Decode 的逐 token 或状态差分。
+description: 验证 TS Plugin 昇腾算子实际分派、三包加载及与训练参考的数值一致性。
 ---
 
 # TS Plugin NPU 算子训推一致性

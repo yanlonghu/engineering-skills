@@ -1,6 +1,6 @@
 ---
 name: port-accelerator-feature
-description: 把已有加速器功能移植到另一种 GPU 或 NPU，或向目标运行栈回移所需能力，适用于需要澄清资源语义、后端依赖和原平台兼容性的开发。
+description: 跨 GPU、NPU 或运行栈移植功能，核对后端语义与兼容性。
 ---
 
 # 移植加速器功能

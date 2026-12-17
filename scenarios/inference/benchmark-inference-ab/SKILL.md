@@ -1,6 +1,6 @@
 ---
 name: benchmark-inference-ab
-description: 对推理服务的绑核、缓存、图执行或其他优化做配对 A/B，适用于要按负载给出正确性、首 token 延迟、每 token 延迟及吞吐收益的任务。
+description: 为推理服务设计或执行配对 A/B，核对正确性、TTFT、TPOT 和吞吐。
 ---
 
 # 推理服务性能 A/B
