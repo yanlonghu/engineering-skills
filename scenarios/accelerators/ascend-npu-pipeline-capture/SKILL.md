@@ -1,6 +1,6 @@
 ---
 name: ascend-npu-pipeline-capture
-description: 采集、解析和绘制昇腾 NPU 算子的 CAModel 仿真指令流水与真机阶段时间线。适用于 msprof op simulator、单 Block 的 Cube/AIV 配对、MTE 与计算重叠、MIX 核间等待、UB 预取覆盖或 MoE 跨卡通信排查。
+description: 采集昇腾 CAModel 仿真或真机流水，分析 Cube/AIV、搬运和核间等待。
 ---
 
 # 昇腾 NPU 算子流水采集

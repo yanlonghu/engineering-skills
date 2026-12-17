@@ -1,6 +1,6 @@
 ---
 name: resolve-pr-review
-description: 按当前 PR 的 diff 和调用路径逐条复核评审意见，定位需要重做的设计、行为修复和代码精简，用于有具体 review comments、要求给出处理决定或落实整改的任务。
+description: 逐条核对 PR 评语与当前代码，决定修改、解释及对应回归。
 ---
 
 # 逐条处理 PR 评审

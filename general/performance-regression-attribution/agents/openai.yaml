@@ -1,0 +1,4 @@
+interface:
+  display_name: "性能回退归因"
+  short_description: "从成对慢样本中找出首次分化的阶段，区分版本影响与运行波动"
+  default_prompt: "用 $performance-regression-attribution 分析两版已有记录，定位首次分化并给出能区分原因的最小对照。"

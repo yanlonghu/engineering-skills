@@ -1,6 +1,6 @@
 ---
 name: tokenspeed-pd-rollout
-description: 验证 TokenSpeed Prefill 与 Decode 分离服务或 RL rollout 的端到端结果，适用于 Mooncake KV 传输、长上下文请求、模型产物及业务评分的链路核对。
+description: 验收 TokenSpeed PD 分离或 RL rollout 的 KV 传输、请求和评分链路。
 ---
 
 # 验收 TokenSpeed PD 与 RL rollout

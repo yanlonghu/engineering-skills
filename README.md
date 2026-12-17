@@ -1,15 +1,22 @@
 # 工程开发 Skills
 
-这组 skill 来自 TokenSpeed、Ascend Memory Saver、昇腾推理算子和推理服务的开发记录。按要解决的问题分成通用工程方法和特定应用场景。**显存释放与原图恢复**、**多 rank 控制协议回归**共同归在 **TokenSpeed Memory Saver 开发**之下。
+按问题选方法。通用方法处理代码、性能和协作，专项覆盖推理、昇腾算子、训推一致性和 TokenSpeed。每个目录可独立使用，原有名称和路径保持不变。
 
-## 通用工程方法
+**推荐用法**　高频方法独立安装，低频方法共用一个索引。只想查一次时，直接打开下表对应的文件。仓库本身可以放在技能发现目录之外。
 
-| Skill | 什么时候用 | 要拿到的结果 |
+## 怎么选
+
+| 遇到的问题 | 先看这里 | 预期结果 |
 |---|---|---|
-| [多 Agent 精简协作](general/agent-coordination/SKILL.md) | 多个 Agent 跨窗口分工、并行验证或交接共享资源 | 明确任务归属，按需传递上下文和工具结果，保留关键证据与待决事项 |
-| [逐条处理 PR 评审](general/resolve-pr-review/SKILL.md) | 拿到一组 review comments，需要决定修改或解释现有设计 | 原评语、当前代码、处理决定及对应回归 |
-| [用对照实验定位运行时故障](general/isolate-runtime-failure/SKILL.md) | 多层都在报错，几个可能原因尚未区分 | 首错、最小复现、正反对照及因果结论 |
-| [核验实机运行记录](general/verify-hardware-run/SKILL.md) | 需要判定远端 worker 实际运行了哪个构建、验证到哪一层 | 加载来源、运行入口、输出与退出结果 |
+| 优化前，值得投入多少时间？ | [优化收益预估](general/optimization-opportunity-analysis/SKILL.md) | 端到端上限、盈亏平衡点和最有价值的补测 |
+| 有了结果，为什么局部更快、整批更慢？ | [性能回退归因](general/performance-regression-attribution/SKILL.md) | 配对差值、首次分化、反例和未排除的原因 |
+| 这层保护能删吗？ | [精简防御性代码](general/minimal-defensive-programming/SKILL.md) | 上游保证、必要边界和正反用例 |
+| 仓库很大，哪个实现实际生效？ | [大仓库定向检索](general/large-codebase-navigation/SKILL.md) | 从入口到实现的最短调用链与测试位置 |
+| 多个任务抢同一批机器，断连后谁能接手？ | [多 Agent 资源调度](general/agent-resource-orchestration/SKILL.md) | 资源归属、接手条件和归还证据 |
+| 多个窗口怎么分工和汇报？ | [多 Agent 精简协作](general/agent-coordination/SKILL.md) | 上下文隔离、输出范围和交接摘要 |
+| 收到一组 PR 评语，哪些要改？ | [逐条处理 PR 评审](general/resolve-pr-review/SKILL.md) | 逐条决定、代码依据和对应回归 |
+| 多层都报错，最先哪里出问题？ | [隔离运行时故障](general/isolate-runtime-failure/SKILL.md) | 首错、最小复现与因果对照 |
+| 实机到底跑了哪个版本？ | [核验实机运行记录](general/verify-hardware-run/SKILL.md) | 实际加载、执行路径、结果与退出状态 |
 
 ## 特定应用场景
 
@@ -28,27 +35,54 @@
 | TS Plugin NPU 算子 | [TokenSpeed 插件训推一致性](scenarios/tokenspeed/ts-plugin-npu-train-inference-parity/SKILL.md) | TS 实际加载、命中了哪个 NPU 算子？训练端参考与该路径的输出和状态是否对齐？ |
 | TokenSpeed PD 与 RL | [端到端 rollout 验收](scenarios/tokenspeed/tokenspeed-pd-rollout/SKILL.md) | 同一请求从 Prefill、KV 传输到 Decode、产物和评分走到了哪一层？ |
 
-## Memory Saver 的两个专项
+- Memory Saver 修改涉及设备端时读[显存释放与原图恢复](scenarios/tokenspeed/tokenspeed-memory-saver/references/memory-and-graph.md)，涉及控制端时读[多 rank 控制协议回归](scenarios/tokenspeed/tokenspeed-memory-saver/references/rank-transitions.md)。影响恢复可用时机的修改需要串起两端回执。历史出处见[集成评审](https://github.com/lightseekorg/tokenspeed/pull/3667)和[独立库](https://github.com/yanlonghu/torch_npu_memory_saver)。
+- 跨工程训推对照可填写[工程链接与目录配置](scenarios/inference/train-inference-parity/assets/run-config.yaml)。机器、模型、软件版本、协议和基线按当前任务填写。
 
-- [显存释放与原图恢复](scenarios/tokenspeed/tokenspeed-memory-saver/references/memory-and-graph.md)处理设备资源。观察 HBM、虚拟地址、图身份、实际 replay、权重及 KV 内容和缓存命中。
-- [多 rank 控制协议回归](scenarios/tokenspeed/tokenspeed-memory-saver/references/rank-transitions.md)处理迁移时序。观察 drain、取消、局部失败、全员完成确认以及入口 ACK。
+## 安装与调用
 
-一次变更可能同时影响两项。例如单 rank 已完成 remap 时，另一个 rank 仍在恢复，设备与控制两层的证据合在一起才能判断何时可以恢复服务。只改本地 allocator 的独立用例，可以单独使用第一项。
+在仓库根目录执行。两种方式可以混用，避免重复安装同一方法。新会话中检查可用的名称。
 
-## 使用
+### 高频使用，按名字直接调用
 
-每个含 `SKILL.md` 的目录都是一个独立的 skill，目录中的相对链接可以随目录一起复制。使用有权限的账号克隆本仓库，在 Codex 个人技能目录中放入所需 skill 的完整目录。例如在仓库根目录安装 Memory Saver skill，可运行以下命令。目标目录已存在时，先检查已有版本。
+复制完整目录，保留脚本和参考文件。目标已存在时先比较本地修改。
 
 ```sh
 skill_dir="${CODEX_HOME:-$HOME/.codex}/skills"
 mkdir -p "$skill_dir"
-if [ ! -e "$skill_dir/tokenspeed-memory-saver" ]; then
-  cp -R scenarios/tokenspeed/tokenspeed-memory-saver "$skill_dir/"
+if [ ! -e "$skill_dir/agent-coordination" ]; then
+  cp -R general/agent-coordination "$skill_dir/"
 fi
 ```
 
-安装后可在新对话中直接调用，例如“用 `$tokenspeed-memory-saver` 审查这次取消逻辑。延迟非入口 rank，检查旧请求是否还会触碰设备，以及入口何时回复。”
+例如“用 `$agent-coordination` 给现有两个窗口划分职责，按里程碑汇报。”
 
-验证训推一致性时，跨工程任务可用 `$train-inference-parity` 并填写[工程链接与目录配置](scenarios/inference/train-inference-parity/assets/run-config.yaml)。要验证 TS Plugin 实际加载的昇腾算子，可用 `$ts-plugin-npu-train-inference-parity` 并指定训练参考入口、插件入口和算子 ref。
+### 偶尔使用，共用一个入口
 
-机器、模型、软件版本、协议和基线提交按每次任务填写。历史设计出处见 [TokenSpeed Memory Saver 集成评审](https://github.com/lightseekorg/tokenspeed/pull/3667)和[独立库](https://github.com/yanlonghu/torch_npu_memory_saver)。
+用 Python 3.9+ 从目录名生成 `engineering-skills/`，打包只用标准库。下面选取五项通用方法，也可把名称列表换成 `all`。只在需要这个组合时执行。
+
+```sh
+skill_dir="${CODEX_HOME:-$HOME/.codex}/skills"
+python3 tools/skills.py bundle --into "$skill_dir" \
+  performance-regression-attribution minimal-defensive-programming \
+  optimization-opportunity-analysis large-codebase-navigation \
+  agent-resource-orchestration
+```
+
+例如“用 `$engineering-skills` 里的性能回退归因分析已有日志，不重跑。”索引只登记一个名字。子项以普通 Markdown 保存，仍能使用相对路径的脚本和参考资料。要直接用 `$performance-regression-attribution`，请独立安装该项。
+
+打包结果是快照。更新时在新的临时目录生成，比较差异后再替换旧目录，工具拒绝覆盖已有安装。若只想预览，把 `--into` 指向临时目录。发布或复制前核对所选目录中的脚本和附件。
+
+## Token 成本
+
+任务可能用到三层内容，分别是可发现的名称与描述、命中的入口、进一步读取的资料和工具输出。安装数量主要影响第一层。按任务选择最小集合，正文只读相关方法，日志就地汇总。
+
+| 组合 | 目录条目数 | 仅名称和路径 | 含描述的目录 | 被选中后读取 |
+|---|---:|---:|---:|---|
+| 上述五项独立安装 | 5 | 111 | 240 | 命中的入口约 265–349 |
+| 上述五项共用入口 | 1 | 19 | 59 | 索引约 193，再读一篇约 229–311 |
+
+两列目录估算任选其一，不能相加。示例按 `o200k_base` 估算文本，实际客户端的目录格式、缓存和加载策略会变化。若每次都用同一篇，直接调用往往更省。详见[测量口径和维护方法](docs/maintenance.md)。
+
+```sh
+uv run --with tiktoken --with pyyaml python tools/skills.py budget all
+```

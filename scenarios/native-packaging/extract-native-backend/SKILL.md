@@ -1,6 +1,6 @@
 ---
 name: extract-native-backend
-description: 将框架内的原生后端抽取成可独立安装的库，适用于双仓 API 与 ABI 设计、平台依赖隔离，以及从实际 sdist 或 wheel 验证框架集成。
+description: 从框架抽取独立原生库，验证 API、ABI、打包和安装后集成。
 ---
 
 # 抽取独立原生库

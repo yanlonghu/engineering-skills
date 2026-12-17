@@ -1,0 +1,4 @@
+interface:
+  display_name: "精简防御性代码"
+  short_description: "沿调用链核实约束，删除重复校验，保留真实错误和边界保护"
+  default_prompt: "用 $minimal-defensive-programming 审查这段代码的防御条件，找出可删除的分支并给出反例测试。"

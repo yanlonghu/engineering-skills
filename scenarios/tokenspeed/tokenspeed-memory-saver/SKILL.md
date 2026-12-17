@@ -1,6 +1,6 @@
 ---
 name: tokenspeed-memory-saver
-description: 开发或评审 TokenSpeed Memory Saver，覆盖显存释放、原址恢复与原图重放，以及同一次迁移的多 rank 排空、取消、失败和 ACK。适用于修改 weights、KV、图池、allocator 或 release/resume 协议。
+description: 开发或评审 TokenSpeed 显存释放、原图恢复与多 rank 迁移协议。
 ---
 
 # TokenSpeed Memory Saver 开发与回归
