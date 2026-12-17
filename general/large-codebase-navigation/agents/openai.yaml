@@ -1,0 +1,4 @@
+interface:
+  display_name: "大仓库定向检索"
+  short_description: "从行为入口沿符号追到实际实现，按需读取代码并找到验证入口"
+  default_prompt: "用 $large-codebase-navigation 定位这个开关的生效路径、实际实现和可运行的测试。"

@@ -1,0 +1,4 @@
+interface:
+  display_name: "优化收益预估"
+  short_description: "结合触发分布和关键路径估计端到端收益，筛选值得验证的优化"
+  default_prompt: "用 $optimization-opportunity-analysis 估算这项优化的收益上限、抵消收益的开销和最值得补测的变量。"
