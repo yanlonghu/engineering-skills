@@ -1,0 +1,4 @@
+interface:
+  display_name: "KDA 跨界性能诊断与优化"
+  short_description: "按实际接收长度拆分验证和提交耗时，检查多批量性能与状态逐位一致性"
+  default_prompt: "使用 $optimize-kda-boundaries 对照两个 KDA 实现，解释跨界耗时和整批吞吐差异。"
