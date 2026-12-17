@@ -6,6 +6,7 @@
 
 | Skill | 什么时候用 | 要拿到的结果 |
 |---|---|---|
+| [多 Agent 精简协作](general/agent-coordination/SKILL.md) | 多个 Agent 跨窗口分工、并行验证或交接共享资源 | 明确任务归属，只同步影响下一步的变化、证据和待决事项 |
 | [逐条处理 PR 评审](general/resolve-pr-review/SKILL.md) | 拿到一组 review comments，需要决定修改或解释现有设计 | 原评语、当前代码、处理决定及对应回归 |
 | [用对照实验定位运行时故障](general/isolate-runtime-failure/SKILL.md) | 多层都在报错，几个可能原因尚未区分 | 首错、最小复现、正反对照及因果结论 |
 | [核验实机运行记录](general/verify-hardware-run/SKILL.md) | 需要判定远端 worker 实际运行了哪个构建、验证到哪一层 | 加载来源、运行入口、输出与退出结果 |
