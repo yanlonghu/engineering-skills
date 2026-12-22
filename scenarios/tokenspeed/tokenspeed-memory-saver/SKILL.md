@@ -1,6 +1,6 @@
 ---
 name: tokenspeed-memory-saver
-description: 开发或评审 TokenSpeed 显存释放、原图恢复与多 rank 迁移协议。
+description: 开发或评审 TokenSpeed 显存释放、暂停残留归因、原图恢复与多 rank 迁移协议。
 ---
 
 # TokenSpeed Memory Saver 开发与回归
@@ -10,8 +10,9 @@ description: 开发或评审 TokenSpeed 显存释放、原图恢复与多 rank �
 | 修改点 | 读哪份专项 | 审查时要回答什么 |
 |---|---|---|
 | allocator、托管池、图、权重更新或前缀失效 | [显存释放与原图恢复](references/memory-and-graph.md) | 哪些物理页能让出，谁恢复内容，原图与缓存是否还能使用？ |
+| 回收率、清缓存、通信缓冲或暂停残留 | [逐卡测量与残留归因](references/residual-memory.md) | 本底怎样扣，实际多释放多少，哪些仍有引用，哪些尚未归属？ |
 | release/resume、排空、取消、重试、局部失败或 ACK | [多 rank 控制协议回归](references/rank-transitions.md) | 哪些 rank 参加，哪个时点允许回复，取消或半途失败之后会发生什么？ |
-| 资源变更会改变可服务时机，或控制操作会提前暴露资源 | 两份专项结合 | 对同一迁移串起设备完成、全域确认、入口回执和首笔恢复后的请求。 |
+| 资源变更会改变可服务时机，或控制操作会提前暴露资源 | 联合检查设备与控制协议 | 对同一迁移串起设备完成、全域确认、入口回执和首笔恢复后的请求。 |
 
 按职责选择修复位置。独立库负责分配、备份、丢弃和映射；TokenSpeed 负责权重及 KV 的业务有效性、调度和多 rank 提交；传输后端管理其连接与内存注册。先定位哪一层违反了承诺，再决定改哪一层。
 

@@ -9,7 +9,16 @@ from statistics import mean
 def read(path, block):
     rows = {}
     with open(path, encoding="utf-8-sig", newline="") as stream:
-        for row in csv.DictReader(stream):
+        reader = csv.DictReader(stream, strict=True)
+        fields = reader.fieldnames or []
+        required = {"id", "position", "width", "advance", "verify_ms", "commit_ms"}
+        if not required.issubset(fields) or len(set(fields)) != len(fields) or any(
+            not name or name != name.strip() for name in fields
+        ):
+            raise ValueError(f"{path}: missing, duplicate or malformed CSV column name")
+        for row in reader:
+            if None in row or None in row.values():
+                raise ValueError(f"{path} line {reader.line_num}: field count differs from header")
             key = row["id"].strip()
             p, w, a = (int(row[k]) for k in ("position", "width", "advance"))
             v, c = (float(row[k]) for k in ("verify_ms", "commit_ms"))

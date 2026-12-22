@@ -45,13 +45,18 @@ def slide_list(z):
         raise ValueError("压缩包内有同名部件")
     part = "ppt/presentation.xml"
     links = relationships(z, part)
-    slides = []
+    slides, ids, parts = [], set(), set()
     for node in ET.fromstring(z.read(part)).findall("{*}sldIdLst/{*}sldId"):
         rid, = [v for k, v in node.items() if k.endswith("}id")]
         kind, path = links[rid]
         if kind != "slide" or path not in z.NameToInfo:
             raise ValueError(f"幻灯片引用无效 {rid}")
-        slides.append((node.get("id"), path))
+        sid = node.get("id")
+        if not sid or sid in ids or path in parts:
+            raise ValueError(f"幻灯片 ID 缺失或页面重复 {rid}")
+        ids.add(sid)
+        parts.add(path)
+        slides.append((sid, path))
     if not slides:
         raise ValueError("未找到幻灯片")
     return slides
@@ -62,7 +67,7 @@ def fingerprints(z, slides, allowed):
     def digest(part):
         return hashlib.sha256(z.read(part)).digest()
 
-    for page, (sid, root) in enumerate(slides, 1):
+    for page, (_, root) in enumerate(slides, 1):
         if page in allowed:
             continue
         files, pending = {}, [root]
@@ -79,7 +84,7 @@ def fingerprints(z, slides, allowed):
                     if kind == "slide" or (kind == "slideLayout" and part != root):
                         continue
                     pending.append(target)
-        yield page, sid, files
+        yield page, files
 
 
 def main():
@@ -88,7 +93,7 @@ def main():
         "不检查全局设置、外链内容及渲染效果。"))
     parser.add_argument("before")
     parser.add_argument("after")
-    parser.add_argument("--allow", help="允许修改的页码，如 2,4-6。默认检查全部页")
+    parser.add_argument("--allow", help="允许改内容的页码，如 2,4-6。所有页仍检查身份与顺序")
     args = parser.parse_args()
     with ZipFile(args.before) as old, ZipFile(args.after) as new:
         a, b = slide_list(old), slide_list(new)
@@ -96,12 +101,15 @@ def main():
             print(f"总页数从 {len(a)} 变为 {len(b)}，无法逐页对照，请复核")
             return 1
         allowed = allowed_pages(args.allow, len(a))
+        # The exception covers edits to these slides, never a change of slide order.
+        for page, (old_slide, new_slide) in enumerate(zip(a, b), 1):
+            if old_slide != new_slide:
+                print(f"第 {page} 页的幻灯片 ID、部件路径或顺序改变，请复核")
+                return 1
         changed = 0
         pairs = zip(fingerprints(old, a, allowed), fingerprints(new, b, allowed))
-        for (page, sid, x), (_, tid, y) in pairs:
+        for (page, x), (_, y) in pairs:
             diff = sorted(k for k in x.keys() | y.keys() if x.get(k) != y.get(k))
-            if sid != tid:
-                diff.insert(0, "幻灯片 ID")
             if diff:
                 changed += 1
                 sample = "、".join(diff[:3]) + ("等" if len(diff) > 3 else "")

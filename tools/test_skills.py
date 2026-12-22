@@ -1,7 +1,10 @@
 """Run from the repo root with python -B -m unittest discover -s tools."""
+import io
 import re
+import shutil
 import tempfile
 import unittest
+from contextlib import redirect_stdout
 from pathlib import Path
 
 import yaml
@@ -90,3 +93,32 @@ class SkillTests(unittest.TestCase):
         with self.assertRaises(FileExistsError):
             skills.bundle(self.entries, self.parent)
         self.assertEqual(marker.read_text(encoding="utf-8"), "local changes")
+
+    def test_verify_local_install_preserves_private_settings(self):
+        name = "upload-weekly-report"
+        entry = self.entries[name]
+        local = self.parent / name
+        shutil.copytree(entry.parent, local, ignore=shutil.ignore_patterns("team-repository.txt", "members.json"))
+        config = local / "team-repository.txt"
+        config.write_text("example/private")
+        log = io.StringIO()
+        with redirect_stdout(log):
+            self.assertTrue(skills.verify({name: entry}, self.parent))
+            (local / "SKILL.md").write_text("edits")
+            (local / "scripts/upload.py").unlink()
+            (local / "unexpected.txt").write_text("extra file")
+            self.assertFalse(skills.verify({name: entry}, self.parent))
+        self.assertIn("modified SKILL.md", log.getvalue())
+        self.assertIn("missing scripts", log.getvalue())
+        self.assertIn("extra unexpected.txt", log.getvalue())
+        self.assertNotIn("example/private", log.getvalue())
+        self.assertEqual(config.read_text(), "example/private")
+        self.assertEqual((local / "SKILL.md").read_text(), "edits")
+
+    def test_verify_reports_missing_install_and_rejects_links(self):
+        name = "tech-context-to-ppt"
+        entry = self.entries[name]
+        with redirect_stdout(io.StringIO()):
+            self.assertFalse(skills.verify({name: entry}, self.parent))
+            (self.parent / name).symlink_to(entry.parent, target_is_directory=True)
+            self.assertFalse(skills.verify({name: entry}, self.parent))

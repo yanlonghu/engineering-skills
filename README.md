@@ -27,7 +27,7 @@
 | 场景 | Skill | 最重要的判断 |
 |---|---|---|
 | 周会汇报 | [团队周报与图文汇报 v4.4](scenarios/reporting/upload-weekly-report/SKILL.md) | 按优化项说明原理和实测差异，并单独校验或提交本人周报 |
-| 推理性能 | [推理服务性能 A/B](scenarios/inference/benchmark-inference-ab/SKILL.md) | 开关是否生效，在相同负载下正确性、TTFT、TPOT 和吞吐如何变化？ |
+| 推理性能 | [推理服务性能 A/B](scenarios/inference/benchmark-inference-ab/SKILL.md) | 配对流式请求，复算 TTFT、TPOT 和整批吞吐，列出失败与缺测 |
 | 推测解码 | [KDA 跨界性能诊断与优化](scenarios/inference/optimize-kda-boundaries/SKILL.md) | 验证窗口跨界后，实际接收了几行？耗时落在验证、状态提交还是下一步读出？ |
 | 跨工程训推一致性 | [用户指定工程的训推数值对照](scenarios/inference/train-inference-parity/SKILL.md) | 两端在同一输入和初态上，哪个算子、状态或目标 token 首次超差？ |
 | 全词表逐位验收 | [LongCat 3B 训推一致性](scenarios/inference/longcat-3b-fused-alignment/SKILL.md) | 冷 Prefill 与训练前向、真实提交行与冷回放的 BF16 位是否一致，实际批次覆盖是否完整？ |
@@ -35,7 +35,7 @@
 | 昇腾算子开发 | [推理算子与跨卡通信优化](scenarios/accelerators/ascend-npu-operator-optimization/SKILL.md) | 哪段算子或通信推迟了下一步？改动能否保持状态正确，并降低真实请求的时延？ |
 | 昇腾算子仿真 | [NPU 指令流水采集与复核](scenarios/accelerators/ascend-npu-pipeline-capture/SKILL.md) | 同一 Block 的 Cube 和两路 AIV 怎样交叠搬运与计算？等待卡在哪个旗标或屏障？ |
 | 原生包交付 | [抽取独立原生库](scenarios/native-packaging/extract-native-backend/SKILL.md) | 从实际分发包安装后，独立调用、框架集成和错误传播是否成立？ |
-| TokenSpeed Memory Saver 开发 | [显存与多 rank 迁移](scenarios/tokenspeed/tokenspeed-memory-saver/SKILL.md) | 每类显存如何恢复，哪些参与者完成后才能对外回执？ |
+| TokenSpeed Memory Saver 开发 | [显存与多 rank 迁移](scenarios/tokenspeed/tokenspeed-memory-saver/SKILL.md) | [暂停残留如何归因](scenarios/tokenspeed/tokenspeed-memory-saver/references/residual-memory.md)，资源如何恢复，哪些参与者完成后才能对外回执？ |
 | TS Plugin NPU 算子 | [TokenSpeed 插件训推一致性](scenarios/tokenspeed/ts-plugin-npu-train-inference-parity/SKILL.md) | TS 实际加载、命中了哪个 NPU 算子？训练端参考与该路径的输出和状态是否对齐？ |
 | TokenSpeed PD 与 RL | [端到端 rollout 验收](scenarios/tokenspeed/tokenspeed-pd-rollout/SKILL.md) | 同一请求从 Prefill、KV 传输到 Decode、产物和评分走到了哪一层？ |
 
@@ -59,6 +59,17 @@ fi
 ```
 
 例如“用 `$agent-coordination` 给现有两个窗口划分职责，按里程碑汇报。”
+
+### 核对本地独立安装
+
+在目标版本的干净检出目录运行以下命令。它逐文件比对当前目录与本机安装，列出遗漏、多余和内容不同的文件。全部匹配时返回 0，有差异或无法读取时返回 1。不拉取远端，不覆盖本地文件。
+
+```sh
+python3 tools/skills.py verify --installed "${CODEX_HOME:-$HOME/.codex}/skills" \
+  upload-weekly-report tech-context-to-ppt
+```
+
+忽略 Python 字节码缓存、`.DS_Store` 和周报根目录的本机配置 `team-repository.txt`、`members.json`。不跟随技能目录内的符号链接。组合索引请按下文重新生成后比较。
 
 ### 偶尔使用，共用一个入口
 

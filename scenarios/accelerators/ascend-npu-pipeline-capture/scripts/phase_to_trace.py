@@ -22,7 +22,7 @@ def read_json(path):
 
 
 def get_tick(matrix, row, slot):
-    if not isinstance(row, int) or row < 0 or not isinstance(slot, int) or slot < 0:
+    if type(row) is not int or row < 0 or type(slot) is not int or slot < 0:
         raise ValueError(f'Invalid row/slot: {row}, {slot}')
     if row >= len(matrix) or slot >= len(matrix[row]):
         raise ValueError(f'Row/slot outside captured data: {row}, {slot}')
@@ -48,6 +48,9 @@ def trace(matrix, mapping, rate, source):
     missing = []
     for item in mapping['events']:
         row = item['row']
+        timing = item.keys() & {'at', 'start', 'end'}
+        if timing not in ({'at'}, {'start', 'end'}):
+            raise ValueError(f'Use either at or start and end for {item["name"]}')
         marker = 'at' in item
         slots = [item['at']] if marker else [item['start'], item['end']]
         ticks = [get_tick(matrix, row, slot) for slot in slots]
@@ -71,6 +74,8 @@ def trace(matrix, mapping, rate, source):
         else:
             event['dur'] = (ticks[1] - ticks[0]) / rate
         events.append(event)
+    if not any(event['ph'] != 'M' for event in events):
+        raise ValueError('No measured events. Check mapping, sample and active slots.')
     return {
         'traceEvents': events, 'displayTimeUnit': 'ns',
         'metadata': {'source': source, 'ticks_per_us': rate, 'origin_tick': origin, 'missing_optional': missing},
@@ -121,7 +126,7 @@ def main():
     parser.add_argument('capture', type=Path)
     parser.add_argument('mapping', type=Path)
     parser.add_argument('--operator', help='Key of the operator when capture is grouped by operator')
-    parser.add_argument('--sample', type=int, default=-1, help='Invocation index inside that operator')
+    parser.add_argument('--sample', type=int, help='Invocation index inside that operator (default: last)')
     parser.add_argument('--ticks-per-us', type=float, required=True, help='Calibrated device counter frequency')
     parser.add_argument('--output', type=Path, required=True)
     parser.add_argument('--format', choices=('chrome','mindstudio'), default='chrome',
@@ -133,14 +138,30 @@ def main():
         parser.error('--ticks-per-us must be finite and positive')
     if args.window_us and (not all(map(math.isfinite,args.window_us)) or not 0 <= args.window_us[0] < args.window_us[1]):
         parser.error('--window-us needs finite increasing nonnegative bounds')
-    captured = read_json(args.capture)
-    matrix = captured[args.operator][args.sample] if args.operator else captured
-    source = {'capture': str(args.capture), 'operator': args.operator, 'sample': args.sample if args.operator else None}
-    result = trace(matrix, read_json(args.mapping), args.ticks_per_us, source)
-    if args.window_us:
-        result = restrict_window(result, args.window_us)
-    export = mindstudio_trace(result) if args.format == 'mindstudio' else result
-    args.output.write_text(json.dumps(export, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+    if args.sample is not None and not args.operator:
+        parser.error('--sample requires --operator')
+    try:
+        if args.output.exists() and any(args.output.samefile(p) for p in (args.capture, args.mapping)):
+            parser.error('Output must be separate from capture and mapping')
+        captured = read_json(args.capture)
+        sample = None
+        matrix = captured
+        if args.operator:
+            calls = captured[args.operator]
+            sample = args.sample if args.sample is not None else -1
+            matrix = calls[sample]
+            if sample < 0:
+                sample += len(calls)
+        source = {'capture': str(args.capture), 'operator': args.operator, 'sample': sample}
+        result = trace(matrix, read_json(args.mapping), args.ticks_per_us, source)
+        if args.window_us:
+            result = restrict_window(result, args.window_us)
+            if not any(e['ph'] != 'M' for e in result['traceEvents']):
+                parser.error('No measured events in --window-us')
+        export = mindstudio_trace(result) if args.format == 'mindstudio' else result
+        args.output.write_text(json.dumps(export, ensure_ascii=False, indent=2, allow_nan=False) + '\n', encoding='utf-8')
+    except (OSError, ValueError, KeyError, IndexError, TypeError, AttributeError) as error:
+        parser.error(str(error))
     measured = sum(e['ph'] != 'M' for e in result['traceEvents'])
     print(f'{measured} measured markers/spans; {len(result["metadata"]["missing_optional"])} optional entries absent.')
 

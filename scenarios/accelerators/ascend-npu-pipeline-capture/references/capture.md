@@ -146,7 +146,9 @@ python3 scripts/phase_to_trace.py "$CAPTURE" references/moe-t0-duration.json \
   --operator flash_side_moe --sample -1 --ticks-per-us 50 --output "$TASK/moe-block.trace.json"
 ```
 
-`lane` 是显示名，`row` 是原始缓冲索引。同一时刻允许在 pipe 和 GM 行各显示一处。`at` 生成瞬时点，`start`+`end` 生成实测窗。`origin` 选择原点用的槽，正整数原始 tick 才有效。可选路径缺点时由脚本跳过并列出数量，关键 marker 使用 `required: true`。统一用绝对或相对同一调用的微秒。发布图前核对每个条带都能回查到原始槽位，同一 Block 的映射可复现。
+`lane` 是显示名，`row` 是原始缓冲索引。同一时刻允许在 pipe 和 GM 行各显示一处。每个事件在瞬时点 `at` 和实测窗 `start`+`end` 中选一种。`origin` 选择原点用的槽，正整数原始 tick 才有效。可选路径缺点时由脚本跳过并列出数量，关键 marker 使用 `required: true`。统一用绝对或相对同一调用的微秒。发布图前核对每个条带都能回查到原始槽位，同一 Block 的映射可复现。
+
+输出单独保存，避免覆盖采集和映射。只有分组输入能选择 `--sample`。Chrome 格式的 `metadata.source.sample` 记录从零开始的实际调用序号，负下标会换算。若整张图或裁剪窗口内没有实测事件，检查样本、槽位和窗口范围，勿使用上次导出的旧文件。
 
 给 MindStudio Insight 时，将输出选项换为 `--format mindstudio --output "$TASK/trace.json"` 导出事件数组，在 **导入数据 → Timeline** 查看。`--window-us START END` 可把视野限制在已排起的中段，展示边缘剪裁后保留原始槽位、原始起止和实测总时长。映射的 `lanes` 可指定显示顺序。原生查看器负责泳道高度和配色，静态图用实际较矮的 MTE/Fixpipe 泳道和细条。用安装版本抽检导入；界面不可用时记录格式校验范围。`trace.json` 文件类型见 [MindStudio Insight 数据导入说明](https://github.com/Ascend/msinsight/blob/master/docs/en/user_guide/basic_operations.md#importing-data)。
 
