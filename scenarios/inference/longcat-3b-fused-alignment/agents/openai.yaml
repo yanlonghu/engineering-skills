@@ -1,0 +1,4 @@
+interface:
+  display_name: "LongCat 3B 训推逐位一致性验收"
+  short_description: "按真实批次逐位核对训练前向、冷 Prefill 与线上 Decode 的全词表 BF16 输出"
+  default_prompt: "用 $longcat-3b-fused-alignment 检查这组训练与推理记录的全词表 BF16 逐位一致性，按实际批次列出首个差异和缺失范围。"
