@@ -1,0 +1,4 @@
+interface:
+  display_name: "技术汇报 PPT"
+  short_description: "从 Codex 开发记录、代码和知识库提炼技术原理、优化证据与可编辑汇报"
+  default_prompt: "用 $tech-context-to-ppt 把当前项目开发上下文和指定的知识库文档整理成一份图文并茂的技术汇报 PPT。"

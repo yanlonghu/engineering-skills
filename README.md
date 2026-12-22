@@ -17,6 +17,7 @@
 | 收到一组 PR 评语，哪些要改？ | [逐条处理 PR 评审](general/resolve-pr-review/SKILL.md) | 逐条决定、代码依据和对应回归 |
 | 多层都报错，最先哪里出问题？ | [隔离运行时故障](general/isolate-runtime-failure/SKILL.md) | 首错、最小复现与因果对照 |
 | 实机到底跑了哪个版本？ | [核验实机运行记录](general/verify-hardware-run/SKILL.md) | 实际加载、执行路径、结果与退出状态 |
+| 如何把开发记录、源码、Wiki 和实测整理成技术汇报？ | [从开发上下文制作技术汇报 PPT v1.1](general/tech-context-to-ppt/SKILL.md) | 分层架构、控制时序、策略与可复算的收益归因 |
 | 如何把架构、公式和性能对照做成技术汇报？ | [红白学术风 PPT 制作](general/academic-gyq-ppt/SKILL.md) | 可编辑的红白学术风演示文稿、可追溯的实验对照和局部修订检查 |
 
 ## 特定应用场景
