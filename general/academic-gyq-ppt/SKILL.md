@@ -1,5 +1,5 @@
 ---
-name: huawei-academic-gyq-ppt
+name: academic-gyq-ppt
 description: 制作或修订红白学术风技术 PPT，适用于红色粗标题、论文式正文、架构对比、公式推导和性能实验汇报。
 ---
 

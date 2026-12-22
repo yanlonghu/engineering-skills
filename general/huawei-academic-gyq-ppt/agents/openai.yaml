@@ -1,4 +1,0 @@
-interface:
-  display_name: "红白学术风 PPT 制作"
-  short_description: "制作与修订红白学术风技术汇报，核对公式、图表和性能对照"
-  default_prompt: "用 $huawei-academic-gyq-ppt 把我提供的材料做成红白学术风的可编辑 PPT，保留关键证据，核对图表、公式和结论。"
