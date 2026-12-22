@@ -25,6 +25,7 @@
 
 | 场景 | Skill | 最重要的判断 |
 |---|---|---|
+| 周会汇报 | [团队周报与图文汇报 v4.4](scenarios/reporting/upload-weekly-report/SKILL.md) | 按优化项说明原理和实测差异，并单独校验或提交本人周报 |
 | 推理性能 | [推理服务性能 A/B](scenarios/inference/benchmark-inference-ab/SKILL.md) | 开关是否生效，在相同负载下正确性、TTFT、TPOT 和吞吐如何变化？ |
 | 推测解码 | [KDA 跨界性能诊断与优化](scenarios/inference/optimize-kda-boundaries/SKILL.md) | 验证窗口跨界后，实际接收了几行？耗时落在验证、状态提交还是下一步读出？ |
 | 跨工程训推一致性 | [用户指定工程的训推数值对照](scenarios/inference/train-inference-parity/SKILL.md) | 两端在同一输入和初态上，哪个算子、状态或目标 token 首次超差？ |

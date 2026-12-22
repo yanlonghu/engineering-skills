@@ -1,0 +1,4 @@
+interface:
+  display_name: "团队周报与技术汇报"
+  short_description: "校验与提交本人周报，按技术优化生成含原理图和实测对照的周会 PPT"
+  default_prompt: "使用 $upload-weekly-report 将我指定的周报和 PR 制成图文 PPT，先总结成果和开发进展，再逐项讲解原理、实测收益、风险与求助。"
