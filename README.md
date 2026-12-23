@@ -14,7 +14,7 @@
 | 仓库很大，哪个实现实际生效？ | [大仓库定向检索](general/large-codebase-navigation/SKILL.md) | 从入口到实现的最短调用链与测试位置 |
 | 多个任务抢同一批机器，断连后谁能接手？ | [多 Agent 资源调度](general/agent-resource-orchestration/SKILL.md) | 资源归属、接手条件和归还证据 |
 | 多个窗口怎么分工和汇报？ | [多 Agent 精简协作](general/agent-coordination/SKILL.md) | 上下文隔离、输出范围和交接摘要 |
-| 收到一组 PR 评语，哪些要改？ | [逐条处理 PR 评审](general/resolve-pr-review/SKILL.md) | 逐条决定、代码依据和对应回归 |
+| 怎么向 committer 群介绍一组 PR、回复评审？ | [PR 简报与评审回复](general/resolve-pr-review/SKILL.md) | 按功能分组，每个 PR 一两句，逐条回复附修复和验证依据 |
 | 多层都报错，最先哪里出问题？ | [隔离运行时故障](general/isolate-runtime-failure/SKILL.md) | 首错、最小复现与因果对照 |
 | 实机到底跑了哪个版本？ | [核验实机运行记录](general/verify-hardware-run/SKILL.md) | 实际加载、执行路径、结果与退出状态 |
 | 如何把开发记录、源码、Wiki 和实测整理成技术汇报？ | [从开发上下文制作技术汇报 PPT v1.1](general/tech-context-to-ppt/SKILL.md) | 分层架构、控制时序、策略与可复算的收益归因 |
